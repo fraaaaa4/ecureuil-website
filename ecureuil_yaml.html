@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" class="h-100">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Ecureuil YAML workflow</title>
+    <style type="text/css">
+body{background-color:#dcdcdc;background-image:-webkit-radial-gradient(40% 30%,ellipse cover,#ffffff 0%,#f0f3f6 45%,#d1d7de 100%);background-image:-ms-radial-gradient(40% 30%,ellipse cover,#ffffff 0%,#f0f3f6 45%,#d1d7de 100%);background-image:radial-gradient(ellipse at 40%,30%,#ffffff 0%,#f0f3f6 45%,#d1d7de 100%);background-attachment:fixed;font-family:Tahoma,Verdana,sans-serif;margin:0;padding:0}.header-area{text-align:left;margin-bottom:0;display:flex;justify-content:space-between;align-items:flex-end;position:relative}.main-title{display:inline-block;font-size:26px;font-weight:bold;color:#0d0d0d;margin:0;line-height:1.1;vertical-align:baseline}.subtitle{display:inline-block;font-size:14px;font-style:italic;color:#555555;margin-left:12px}.bar{width:100%;height:10px;background-color:#7a1414;position:relative;border-top:1px solid #ffffff;border-bottom:1px solid #4a0d0d;margin:0;padding:0.5px 0;z-index:10}.mosaic-bg{position:absolute;top:0;left:0;right:0;bottom:0;font-size:0;white-space:nowrap;opacity:0.35;filter:alpha(opacity=35);overflow:hidden}.tile{display:inline-block;width:25px;height:15px;margin:1px;border:1px solid rgba(255,255,255,0.4)}.t1{background-color:#992222}.t2{background-color:#b83838}.t3{background-color:#d15252}.t4{background-color:#7a1515}.t5{background-color:#e67373}.t6{background-color:#ffffff}.bar-content a{color:#ffffff;text-decoration:none;font-size:11px;font-weight:bold;letter-spacing:0.5px;margin-left:15px;display:inline-block;text-shadow:1px 1px 2px rgba(0,0,0,0.6);opacity:35%}.bar-content a:hover{color:#ffcccc;text-decoration:underline;opacity:85%}.bar-overflow{display:none;position:relative;vertical-align:baseline;line-height:inherit}.btn-chevron{color:#ffffff!important;text-decoration:none!important;font-size:12px!important;font-weight:bold!important;letter-spacing:-1px!important;padding:0 4px!important;display:inline-block!important;text-shadow:1px 1px 2px rgba(0,0,0,0.8)!important;opacity:85%!important;cursor:pointer}.bar-overflow:hover .btn-chevron{color:#ffcccc!important;opacity:100%!important}.bar-overflow:hover .dropdown-menu{display:block}.dropdown-menu{display:none;position:absolute;top:100%;right:0;min-width:140px;background-color:#7a1414;border:1px solid #4a0d0d;border-top:none;box-shadow:0 4px 8px rgba(0,0,0,0.4);z-index:9999;margin-top:-4px;padding:4px 0;text-align:left}.dropdown-menu a{display:block!important;padding:6px 12px!important;color:#ffffff!important;font-size:11px!important;font-weight:bold!important;text-decoration:none!important;white-space:nowrap!important;opacity:90%!important;text-shadow:1px 1px 2px rgba(0,0,0,0.8)!important;margin:0!important}.dropdown-menu a:hover{background-color:#992222!important;color:#ffffff!important;opacity:100%!important;text-decoration:none!important}.bar-content{position:relative;z-index:2;width:760px;max-width:90%;margin:0 auto;padding:0px 25px;box-sizing:border-box;text-align:right;line-height:1.2;top:-5.5px;white-space:nowrap}@media (max-width:650px){.bar-desktop-links{display:none!important}.bar-overflow{display:inline-block!important}}.wrapper{width:760px;max-width:90%;margin:40px auto;background-color:#f7f7f7;border:1px solid #dedede;padding:25px;box-sizing:border-box;text-align:center;position:relative;}.content-section{text-align:left;color:#2b2b2b;line-height:1.5}.content-section p{margin-top:0}
+@media (max-width: 900px) {
+  #json-actions {
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    flex-direction: row !important;
+    justify-content: center;
+    background: #f7f7f7;
+    border-top: 1px solid #dedede;
+    padding: 8px 0;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.12);
+    z-index: 100 !important;
+  }
+}
+    .tag-box {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      border: 1px solid #767676;
+      background-color: #ffffff;
+      border-radius: 2px;
+      cursor: text;
+      width: 98%;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .tag-box input {
+      border: none;
+      outline: none;
+      flex: 1;
+      min-width: 60px;
+      width: 100%;
+      font-size: 13px;
+      padding: 1px 0;
+      flex-shrink: 0;
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: #e8eef5;
+      border: 1px solid #c2d1e5;
+      border-radius: 12px;
+      padding: 2px 8px;
+      font-size: 12px;
+      color: #222222;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .tag-chip button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-weight: bold;
+      color: #666666;
+      padding: 0;
+      line-height: 1;
+    }
+    .tag-chip button:hover {
+      color: #992222;
+    }
+    </style>
+  </head>
+  <body>
+  <div class="wrapper" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">
+    <div class="header-area">
+      <img src="https://private-user-images.githubusercontent.com/87281326/749589888-7450ce81-6085-498f-8137-4e27ecd563f5.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTg0OTU3ODksIm5iZiI6MTc5ODQ5NTQ4OSwicGF0aCI6Ii84NzI4MTMyNi83NDk1ODk4ODgtNzQ1MGNlODEtNjA4NS00OThmLTgxMzctNGUyN2VjZDU2M2Y1LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMjglMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjI4VDIyMDQ0OVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTg5MmY5Y2MxYTY5MmI4Y2FlNjQ3M2FkNjlmN2UwZDVjOWI4ZmI2YTBhZDE1OTY5NTJhZTIyOGUzYmRjNjAxMDgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.93UBKSvfC3WOREbOqxxHnd7YRQMSxMonJXrdOa_fM0A" style="height: 150px; width: auto; margin: -60px -15px -55px 0; clip-path: inset(-100px 0px 55px 0px); position: relative; z-index: 1;" />
+      <h1 class="main-title" style="margin-right: auto; position: relative; z-index: 2;">Ecureuil YAML workflow</h1>
+      <span class="subtitle" id="subTitle">For your Ecureuil source on GitHub</span>
+    </div>
+  </div>
+  <div class="bar" style="margin-top: 1px;">
+    <div class="mosaic-bg" id="mosaic"></div>
+    <div class="bar-content">
+      <span class="bar-desktop-links">
+          <a href="https://fraaaaa4.github.io/ecureuil-website/ecureuil2.html">APP JSON</a>
+          <a href="https://fraaaaa4.github.io/ecureuil-website/ecureuil_source.html">SOURCE JSON</a>
+          <a href="https://fraaaaa4.github.io/ecureuil-website/ecureuil_yaml.html" style="opacity: 100%;">YAML WORKFLOW</a>
+      </span>
+      <span class="bar-overflow">
+        <span class="btn-chevron">&gt;&gt;</span>
+        <div class="dropdown-menu">
+          <a href="https://fraaaaa4.github.io/ecureuil-website/ecureuil2.html">APP JSON</a>
+          <a href="https://fraaaaa4.github.io/ecureuil-website/ecureuil_source.html">SOURCE JSON</a>
+          <a href="https://fraaaaa4.github.io/ecureuil-website/ecureuil_yaml.html" style="opacity: 100%;">YAML WORKFLOW</a>
+        </div>
+      </span>
+    </div>
+  </div>
+
+  <div class="wrapper" style="margin-top: 0; border-top: none;">
+    <div class="content-section" style="margin-top: 0;">
+      <div style="padding-top: 0;">
+        <label style="display: block; margin-bottom: 6px;">Source IDs:</label>
+        <div class="tag-box" id="source-ids-box">
+          <input type="text" placeholder="Add here your source IDs and press ," autocomplete="off"/>
+        </div>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid #DBDBDB; margin: 15px -5px;">
+      <div id="json-actions" style="position: fixed; top: 115px; left: calc(50% + 392px); display: flex; flex-direction: column; gap: 8px; z-index: 5; transition: top 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);">
+        <button id="result" type="button" onclick="YamlResult()" title="Generate YAML"
+                style="width: 44px; height: 44px; background: #7a1414; color: #ffffff; border: 1px solid #4a0d0d; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H8a2 2 0 0 0-2 2v5"/>
+            <path d="M6 17v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="2" y1="13" x2="13" y2="13"/>
+            <polyline points="10 10 13 13 10 16"/>
+          </svg>
+        </button>
+
+        <button id="download-json-btn" type="button" onclick="downloadYaml()" title="Download YAML" disabled
+                style="width: 44px; height: 44px; background: #999999; color: #dddddd; border: 1px solid #777777; cursor: not-allowed; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+
+        <button id="copy-json-btn" type="button" onclick="copyYaml()" title="Copy YAML" disabled
+                style="width: 44px; height: 44px; background: #999999; color: #dddddd; border: 1px solid #777777; cursor: not-allowed; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+      </div>
+
+      <div>
+        <button type="button" onclick="toggleSection(this, 'extra-section')" style="background: none; border: none; color: #7a1414; font-weight: bold; cursor: pointer; padding: 0;">
+          ▼ Expand
+        </button>
+      </div>
+
+      <div id="extra-section" style="margin-top: 8px; display: none;">
+        <pre id="yaml-result" style="white-space: pre-wrap; text-align: left; background: #ffffff; border: 1px solid #dedede; padding: 10px; font-size: 12px;"></pre>
+      </div>
+    </div>
+  </div>
+  </body>
+  <script>
+    for (let i = 0; i < 100; i++) {
+      document.getElementById("mosaic").innerHTML += "<span class=\"tile t" + (Math.floor(Math.random() * 6) + 1) + "\"></span>";
+    }
+
+    document.querySelectorAll(".tag-box").forEach(box => {
+      const input = box.querySelector("input");
+      box.addEventListener("click", () => input.focus());
+
+      input.addEventListener("keydown", function(e) {
+        if (e.key === "," || e.key === "Enter") {
+          e.preventDefault();
+          const val = input.value.trim();
+          if (!val) return;
+
+          const chip = document.createElement("span");
+          chip.className = "tag-chip";
+          chip.dataset.value = val;
+          chip.innerHTML = `${val} <button type="button" onclick="this.parentElement.remove()">×</button>`;
+
+          box.insertBefore(chip, input);
+          input.value = "";
+        } else if (e.key === "Backspace" && input.value === "") {
+          const chips = box.querySelectorAll(".tag-chip");
+          if (chips.length > 0) chips[chips.length - 1].remove();
+        }
+      });
+    });
+
+    function getTags(boxId) {
+      const box = document.getElementById(boxId);
+      return Array.from(box.querySelectorAll(".tag-chip")).map(c => c.dataset.value);
+    }
+
+    function YamlResult() {
+      const ids = getTags("source-ids-box");
+      const pathsLines = ids.map(id => `      - '${id}/**'`).join("\n");
+      const jqInputs = ids.map(id => `${id}/*.json`).join(" ");
+
+      const yaml = `name: Generate App Catalog
+
+on:
+  workflow_dispatch: #
+  push:
+    branches: [ main ]
+    paths:
+      #substitute source-name with the name of the folder containing the app JSONs
+${pathsLines}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Build catalog
+        run: |
+          jq -s '.' ${jqInputs} > source-name-index.json
+
+      - name: Commit and push
+        run: |
+          git config --global user.name "source-name bot"
+          git config --global user.email "source-name@users.noreply.github.com"
+          #can be left like so
+
+          git add source-name-index.json
+          #add all your finished JSONs to the list of git add
+
+          git commit -m "Updated catalog [skip ci]" || exit 0
+          git push`;
+
+      document.getElementById("yaml-result").textContent = yaml;
+      updateJsonActionButtons();
+
+      const extraSection = document.getElementById("extra-section");
+      if (extraSection.style.display === "none") {
+        const toggleBtn = document.querySelector("button[onclick*=\"extra-section\"]");
+        if (toggleBtn) toggleSection(toggleBtn, "extra-section");
+      }
+      extraSection.scrollIntoView({ behavior: "smooth", block: "end" });
+      return yaml;
+    }
+
+    function toggleSection(btn, sectionId) {
+      const section = document.getElementById(sectionId);
+      if (section.style.display === "none") {
+        section.style.display = "block";
+        btn.textContent = "▲ Collapse";
+      } else {
+        section.style.display = "none";
+        btn.textContent = "▼ Expand";
+      }
+    }
+
+    function updateJsonActionButtons() {
+      const hasYaml = document.getElementById("yaml-result").textContent.trim().length > 0;
+      ["download-json-btn", "copy-json-btn"].forEach(id => {
+        const btn = document.getElementById(id);
+        btn.disabled = !hasYaml;
+        btn.style.background = hasYaml ? "#7a1414" : "#999999";
+        btn.style.borderColor = hasYaml ? "#4a0d0d" : "#777777";
+        btn.style.color = hasYaml ? "#ffffff" : "#dddddd";
+        btn.style.cursor = hasYaml ? "pointer" : "not-allowed";
+      });
+    }
+
+    function downloadYaml() {
+      const yamlText = document.getElementById("yaml-result").textContent.trim();
+      if (!yamlText) return;
+      const blob = new Blob([yamlText], { type: "text/yaml" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "generate-catalog.yml";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function copyYaml() {
+      const yamlText = document.getElementById("yaml-result").textContent.trim();
+      if (!yamlText) return;
+      navigator.clipboard.writeText(yamlText);
+    }
+
+    function updateActionsPosition() {
+      const actions = document.getElementById("json-actions");
+      const bar = document.querySelector(".bar");
+      if (actions && bar) {
+        const barBottom = bar.getBoundingClientRect().bottom;
+        actions.style.top = Math.max(20, barBottom + 12) + "px";
+      }
+    }
+    window.addEventListener("scroll", updateActionsPosition, true);
+    window.addEventListener("DOMContentLoaded", updateActionsPosition);
+  </script>
+</html>
